@@ -85,6 +85,13 @@ static int print_percent(const char *format, int i)
     return i;
 }
 
+static int return_to_line(const char *format, int i)
+{
+    if (format[i] == '\\' && format[i + 1] == 'n')
+        my_putchar('\n');
+    return i;
+}
+
 int mini_printf(const char *format, ...)
 {
     va_list args;
@@ -96,8 +103,7 @@ int mini_printf(const char *format, ...)
         i = print_char(format, i, args);
         i = print_nbr(format, i, args);
         i = print_percent(format, i);
-        if (format[i] == '\\' && format[i + 1] == 'n')
-            my_putchar('\n');
+        i = return_to_line(format, i);
         my_putchar(format[i]);
     }
     return 0;
