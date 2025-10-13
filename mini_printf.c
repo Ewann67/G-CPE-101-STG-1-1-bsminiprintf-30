@@ -7,9 +7,52 @@
 
 #include <stdio.h>
 #include <stdarg.h>
-#include "include/my.h"
+#include <unistd.h>
 
-int print_char(const char *format, int i, va_list args)
+static void my_putchar(char c)
+{
+    write(1, &c, 1);
+}
+
+static void my_put_nbr(int nb)
+{
+    int modulo;
+
+    modulo = 0;
+    if (nb <= 9 && nb >= 0)
+        my_putchar(nb + '0');
+    if (nb < 0){
+        my_putchar('-');
+        nb = nb * (- 1);
+        if (nb <= 9 && nb >= 0)
+            my_put_nbr(nb);
+    }
+    if (nb > 9){
+        modulo = nb % 10;
+        my_put_nbr(nb / 10);
+        my_putchar(modulo + '0');
+    }
+}
+
+static int my_putstr(char const *str)
+{
+    for (int i = 0; str[i] != '\0'; i++){
+        my_putchar(str[i]);
+    }
+    return (0);
+}
+
+static int my_strlen(char const *str)
+{
+    int x = 0;
+
+    for (int i = 0; str[i] != '\0'; i++){
+        x++;
+    }
+    return x;
+}
+
+static int print_char(const char *format, int i, va_list args)
 {
     int car = 0;
 
@@ -25,7 +68,7 @@ int print_char(const char *format, int i, va_list args)
     return i;
 }
 
-int print_nbr(const char *format, int i, va_list args)
+static int print_nbr(const char *format, int i, va_list args)
 {
     if (format[i] == '%' && format[i + 1] == 'd'
         || format[i] == '%' && format[i + 1] == 'i'){
