@@ -106,5 +106,6 @@ int mini_printf(const char *format, ...)
         i = return_to_line(format, i);
         my_putchar(format[i]);
     }
+    va_end(args);
     return 0;
 }
