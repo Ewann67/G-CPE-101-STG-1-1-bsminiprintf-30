@@ -1,0 +1,32 @@
+/*
+** EPITECH PROJECT, 2025
+** task03
+** File description:
+** task03
+*/
+
+#include "../../include/my.h"
+
+char *my_revstr(char *str)
+{
+    char temp;
+    int i = my_strlen(str);
+
+    if (i == 0) {
+        return (0);
+    }
+    if (i == 2) {
+        temp = str[0];
+        str[0] = str[1];
+        str[1] = temp;
+    } else {
+        i--;
+        for (int y = 0; i != y; y++){
+            temp = str[y];
+            str[y] = str[i];
+            str[i] = temp;
+            i--;
+        }
+    }
+    return str;
+}

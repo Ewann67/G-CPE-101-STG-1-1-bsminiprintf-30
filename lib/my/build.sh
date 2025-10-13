@@ -1,0 +1,3 @@
+epiclang -c *.c
+ar rc libmy.a *.o
+rm *.o
