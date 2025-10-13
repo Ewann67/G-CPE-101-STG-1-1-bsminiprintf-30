@@ -78,16 +78,24 @@ static int print_nbr(const char *format, int i, va_list args)
     return i;
 }
 
+static int print_percent(const char *format, int i)
+{
+    if (format[i] == '%' && format[i + 1] == '%')
+        i++;
+    return i;
+}
+
 int mini_printf(const char *format, ...)
 {
     va_list args;
 
     va_start(args, format);
+    if (format[0] == '%')
+        return 0;
     for (int i = 0; i < my_strlen(format); i++){
         i = print_char(format, i, args);
         i = print_nbr(format, i, args);
-        if (format[i] == '%' && format[i + 1] == '%')
-            i++;
+        i = print_percent(format, i);
         if (format[i] == '\\' && format[i + 1] == 'n')
             my_putchar('\n');
         my_putchar(format[i]);
