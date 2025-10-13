@@ -51,12 +51,3 @@ int mini_printf(const char *format, ...)
     }
     return 0;
 }
-
-int main(void)
-{
-    int nb = 21;
-
-    mini_printf("%c\n", 'a');
-    printf("%c\n", 'a');
-    return 0;
-}
